@@ -19,7 +19,7 @@ namespace AddBook.Business.Search.Book
             this.httpClient.DefaultRequestHeaders.Add("Accept", "*/*");
             this.httpClient.DefaultRequestHeaders.Add("Accept-Language", "fr-FR");
             this.httpClient.DefaultRequestHeaders.Add("Accept-Encoding", "gzip, deflate");
-            this.httpClient.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:101.0) Gecko/20100101 Firefox/101.0");
+            this.httpClient.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (X11; Linux x86_64; rv:156.0) Gecko/20100101 Firefox/156.0");
             // FIXME add dynamic referer?
         }
 
@@ -28,17 +28,18 @@ namespace AddBook.Business.Search.Book
             try
             {
                 var parser = new HtmlParser();
-                var htmlDoc = parser.ParseDocument(await httpClient.GetStringAsync($"https://recherche.fnac.com/SearchResult/ResultList.aspx?SCat=2!1&sft=1&Search={isbn}"));
+                var searchResponseRaw = await httpClient.GetStringAsync($"https://recherche.fnac.com/SearchResult/ResultList.aspx?SCat=2!1&sft=1&Search={isbn}");
+                var htmlDoc = parser.ParseDocument(searchResponseRaw);
                 var noResultDivs = htmlDoc.QuerySelectorAll("div.txt_c.noResults.mrg_b_xlg");
                 if (noResultDivs.Any())
                 {
                     return Result<Book>.Fail("Data not found.");
                 }
 
-                var bookLink = htmlDoc.QuerySelector("a.js-Search-hashLink");
+                var bookLink = htmlDoc.QuerySelector("a.f-productCard__link");
                 if (bookLink == null)
                 {
-                    return Result<Book>.Fail("Book infos link not found.");
+                    return Result<Book>.Fail($"Book infos link not found. {searchResponseRaw}");
                 }
 
                 htmlDoc = parser.ParseDocument(await httpClient.GetStringAsync(bookLink.Attributes["href"].Value));
@@ -61,7 +62,7 @@ namespace AddBook.Business.Search.Book
                                 ?? htmlDoc.QuerySelector("img.f-productMedias__poster")?.Attributes["src"]?.Value
                                 ?? "";
 
-                var title = WebUtility.HtmlDecode(htmlDoc.QuerySelector("h1.f-productHeader-Title")?.TextContent?.Trim());
+                var title = WebUtility.HtmlDecode(htmlDoc.QuerySelector("h1.f-productHeader__heading")?.TextContent?.Trim());
 
                 var descriptions = htmlDoc.QuerySelectorAll(".f-productDesc__raw");
                 var summary = "";
