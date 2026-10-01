@@ -26,9 +26,9 @@ namespace AddBook.Business.Search.Book
         {
             try
             {
-                using (var request = new HttpRequestMessage(new HttpMethod("POST"), "https://enterprise-search.yenpress.com//api/as/v1/engines/yenpress/search.json"))
+                using (var request = new HttpRequestMessage(new HttpMethod("POST"), "https://enterprise-search.yenpress.com/api/as/v1/engines/yenpress/search.json"))
                 {
-                    request.Headers.TryAddWithoutValidation("authorization", "Bearer search-vhfh3tijxttuxhjjmzgajcd4");
+                    request.Headers.TryAddWithoutValidation("authorization", "Bearer search-vhfh3tijxttuxhjjmzgajcd4"); // FIXME add to config
 
                     // lang: json
                     request.Content = new StringContent($$$"""
@@ -57,7 +57,7 @@ namespace AddBook.Business.Search.Book
 
                     var firstResult = jsonResponse.RootElement.GetProperty("results").EnumerateArray()
                                         .FirstOrDefault(jsonElement => jsonElement.GetProperty("isbn").GetProperty("raw").GetString() == isbn);
-                    System.Console.WriteLine(firstResult.ToString());
+
                     if (firstResult.ValueKind == JsonValueKind.Null
                         || firstResult.ValueKind == JsonValueKind.Undefined)
                     {
