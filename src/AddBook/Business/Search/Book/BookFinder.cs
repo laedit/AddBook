@@ -17,10 +17,14 @@ namespace AddBook.Business.Search.Book
         {
             _bookSearches = new List<IBookSearch>
             {
+                // TODO use book searched based on isbn
+                // for exemple use editor search only if isbn match
+                // and either only it or give him the top position in order to still have backup
                 new PostsBookSearch(booksRepository, gitHubHelper),
                 new KleberLibraryBookSearch(httpClientFactory),
                 new FnacSiteBookSearch(httpClientFactory),
-                new YenPressBookSearch(httpClientFactory)
+                new YenPressBookSearch(httpClientFactory),
+                new OpenLibraryBookSearch(httpClientFactory)
             };
         }
 
