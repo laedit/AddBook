@@ -17,6 +17,9 @@ namespace AddBook.Business.Search.Book
         public KleberLibraryBookSearch(IHttpClientFactory httpClientFactory)
         {
             httpClient = httpClientFactory.CreateClient();
+            httpClient.DefaultRequestHeaders.Add("Accept", "*/*");
+            httpClient.DefaultRequestHeaders.Add("Accept-Language", "fr-FR");
+            httpClient.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (X11; Linux x86_64; rv:156.0) Gecko/20100101 Firefox/156.0");
         }
 
         public async Task<Result<Book>> Search(string isbn)
