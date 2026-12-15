@@ -47,7 +47,18 @@ namespace AddBook.Business.Search.Book
             try
             {
                 // get edition details
-                var edition = await httpClient.GetFromJsonAsync<Edition>($"isbn/{isbn}.json", JsonSerializerOptions);
+                var isbnResponse = await httpClient.GetAsync($"isbn/{isbn}.json");
+                if (isbnResponse.StatusCode == System.Net.HttpStatusCode.NotFound)
+                {
+                    return Result<Book>.Fail("Book not found.");
+                }
+
+                if (!isbnResponse.IsSuccessStatusCode)
+                {
+                    return Result<Book>.Fail($"Error during isbn request. {await isbnResponse.Content.ReadAsStringAsync()}");
+                }
+
+                var edition = await isbnResponse.Content.ReadFromJsonAsync<Edition>(JsonSerializerOptions);
 
                 var book = new Book
                 {
