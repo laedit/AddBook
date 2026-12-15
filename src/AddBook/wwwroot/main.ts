@@ -179,10 +179,34 @@ function DisplayMessage(message: string, type: "error" | "warning" | "success", 
         }
         else {
             for (var i = 0; i < details.length; i++) {
-                if (i > 0) {
-                    detailsDiv.append(document.createElement("br"));
+              var detail = details[i];
+              if (detail.length <= 100)
+              {
+                var detailsparagraph = document.createElement("p");
+                detailsparagraph.append(detail);
+                detailsDiv.appendChild(detailsparagraph);
+              }
+              else
+              {
+                var firstPointIndex = detail.indexOf(".");
+                if (firstPointIndex == -1) {
+                  firstPointIndex = 100;
                 }
-                detailsDiv.append(details[i]);
+                else
+                {
+                  firstPointIndex += 1;
+                }
+                let separatorIndex = Math.min(firstPointIndex, 100);
+                var detailsElement = document.createElement("details");
+                let detailsSummary = document.createElement("summary");
+                detailsSummary.append(detail.slice(0, separatorIndex));
+                detailsElement.appendChild(detailsSummary);
+                let detailsP = document.createElement("summary");
+                detailsP.append(details[i].slice(separatorIndex))
+                detailsElement.appendChild(detailsP);
+
+                detailsDiv.appendChild(detailsElement);
+              }
             }
         }
         infoDiv.appendChild(detailsDiv);
