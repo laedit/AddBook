@@ -28,7 +28,7 @@ namespace AddBook.Business.Search.Book
             try
             {
                 var parser = new HtmlParser();
-                var searchResponseRaw = await httpClient.GetStringAsync($"https://recherche.fnac.com/SearchResult/ResultList.aspx?SCat=2!1&sft=1&Search={isbn}");
+                var searchResponseRaw = await httpClient.GetStringAsync($"https://www.fnac.com/SearchResult/ResultList.aspx?SCat=Livres__+BD__+Ebooks!1&Search={isbn}");
                 var htmlDoc = parser.ParseDocument(searchResponseRaw);
                 var noResultDivs = htmlDoc.QuerySelectorAll("div.txt_c.noResults.mrg_b_xlg");
                 if (noResultDivs.Any())
@@ -36,7 +36,7 @@ namespace AddBook.Business.Search.Book
                     return Result<Book>.Fail("Data not found.");
                 }
 
-                var bookLink = htmlDoc.QuerySelector("a.f-productCard__link");
+                var bookLink = htmlDoc.QuerySelector("a.Article-title.js-Search-hashLink");
                 if (bookLink == null)
                 {
                     return Result<Book>.Fail($"Book infos link not found. {searchResponseRaw}");
