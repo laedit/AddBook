@@ -19,7 +19,7 @@ namespace AddBook.Business.Search.Book
             this.httpClient.DefaultRequestHeaders.Add("Accept", "*/*");
             this.httpClient.DefaultRequestHeaders.Add("Accept-Language", "fr-FR");
             this.httpClient.DefaultRequestHeaders.Add("Accept-Encoding", "gzip, deflate");
-            this.httpClient.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (X11; Linux x86_64; rv:156.0) Gecko/20100101 Firefox/156.0");
+            this.httpClient.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0");
             // FIXME add dynamic referer?
         }
 
