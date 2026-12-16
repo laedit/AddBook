@@ -19,7 +19,7 @@ namespace AddBook.Business.Search.Book
             httpClient = httpClientFactory.CreateClient();
             httpClient.DefaultRequestHeaders.Add("Accept", "*/*");
             httpClient.DefaultRequestHeaders.Add("Accept-Language", "fr-FR");
-            httpClient.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (X11; Linux x86_64; rv:156.0) Gecko/20100101 Firefox/156.0");
+            httpClient.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0");
         }
 
         public async Task<Result<Book>> Search(string isbn)
@@ -88,7 +88,7 @@ namespace AddBook.Business.Search.Book
             }
             catch (Exception ex)
             {
-                return Result<Book>.Fail(ex.ToString());
+                return Result<Book>.Fail($"Exception during book search. {ex}");
             }
         }
     }

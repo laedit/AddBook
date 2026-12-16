@@ -89,7 +89,7 @@ namespace AddBook.Business.Search.Book
             }
             catch (Exception ex)
             {
-                return Result<Book>.Fail(ex.ToString());
+                return Result<Book>.Fail($"Exception during book search. {ex}");
             }
         }
     }
