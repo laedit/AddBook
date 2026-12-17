@@ -32,7 +32,7 @@ function UploadFtpFile ($fileToUpload)
 Copy-Item "Publish" "Packaged" -Recurse
 New-Item "Packaged/app.ini" -type file -value "AccessToken=$env:config1`r`nSoleUser=$env:config2"
 
-$source = "C:\projects\readinglist\Packaged\"
+$source = "C:\projects\addbook\Packaged\"
 $files = Get-ChildItem $source -Recurse
 
 foreach	($file in $files)
